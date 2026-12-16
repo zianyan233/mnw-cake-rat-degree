@@ -1,0 +1,7 @@
+full KKT matrices and unique coefficients: 28 positive gain 1/8, sparse gain 1/4
+raw zero-product overrides: 2 profiles x 13 sizes; EF + PE gain 1/4
+independent support-transport cases: 12
+two-cell (K,T,F) cases: 5346 strictly harmed by F+T/1024: 3684 anchor cases: 1662
+arbitrary-U grid comparisons: 53460 K,T,F with some possible gain: 514
+inactive-lie bounds: 53460
+PASS

@@ -1,0 +1,25 @@
+{
+  "title": "The RAT-degree of maximum Nash welfare cake cutting",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-16",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "EC 2025 · Hartman, Segal-Halevi and Tao, §6, Open Question 6.3",
+      "url": "https://arxiv.org/pdf/2502.18805v3#page=18"
+    }
+  ],
+  "abstract": "A cake cutter who knows all but one opponent’s report cannot make a safe, profitable deviation under maximum Nash welfare. For n ≥ 2 the RAT-degree is n−1 under any deterministic selection on positive-total reports, or if the number of positive utilities is maximized before their product. A perturbation selects a limiting pair of identical reports; a price comparison transfers safety to a bound at every completion. If zero reports are allowed and only the bare product is specified, the degree is not unique: for n ≥ 3 even an envy-free and Pareto efficient selection on unnormalized reports can have degree zero.",
+  "verification": "A finite-market core in Lean 4.33.1 with Mathlib derives the no-profit comparison given four market certificates and the exposure conditions. All 37 axiom reports contain only standard axioms. The manuscript supplies the optimality, limiting and strategy interfaces. Exact rational tests cover ties, prices, zero reports and the full-information example.",
+  "aiDisclosure": "AI tools assisted with proof development, writing, formalization and internal review. This independent preprint has not undergone external peer review.",
+  "github": "https://github.com/zianyan233/mnw-cake-rat-degree"
+}

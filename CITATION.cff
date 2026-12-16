@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite the preprint if you use this work or its verification artifacts."
+title: "The RAT-degree of maximum Nash welfare cake cutting"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/zianyan233/mnw-cake-rat-degree"
+license: MIT
+keywords:
+  - cake cutting
+  - risk-avoiding truthfulness
+  - mechanism design
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "The RAT-degree of maximum Nash welfare cake cutting"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  license: MIT
+  url: "https://github.com/zianyan233/mnw-cake-rat-degree/blob/main/paper/main.pdf"
+  notes: "Independent preprint, 16 December 2026."
+references:
+  - type: conference-paper
+    title: "It's Not All Black and White: Degree of Truthfulness for Risk-Avoiding Agents"
+    authors:
+      - family-names: Hartman
+        given-names: Eden
+      - family-names: Segal-Halevi
+        given-names: Erel
+      - family-names: Tao
+        given-names: Biaoshuai
+    year: 2025
+    doi: 10.1145/3736252.3742658

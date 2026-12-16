@@ -1,0 +1,5 @@
+augmenting budget: 1 path (0, 1, 2, 3) buyers (2, 3, 2) actual 1/2 truth 1
+augmenting budget: 3/4 path (0, 1, 5) buyers (2, 3) actual 1 truth 4/3
+augmenting budget: 3/4 path (0, 1, 5) buyers (2, 3) actual 1 truth 4/3
+perturbation: 5 exact e × 22 anchor ties; free T cell goes to unknown; exposure checked
+all size-n upper certificates n=2..10 pass; exact finite diagnostic, not all-n Lean

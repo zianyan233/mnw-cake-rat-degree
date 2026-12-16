@@ -1,0 +1,37 @@
+{
+  "status": "SOLVED",
+  "scope": "Hartman, Segal-Halevi and Tao, arXiv:2502.18805v3, §6 Open Question 6.3, with the zero-product convention specified",
+  "headline": "For n >= 2 the RAT-degree is n-1 on positive-total reports or under active-product maximization. Bare multiplication with a zero report is underdetermined.",
+  "theorems": [
+    "Every deterministic maximizing selection has degree n-1 on the positive-total, nonnegative, finitely piecewise-constant domain for n >= 2. This includes the analogous theorem on the strictly positive density domain.",
+    "The same holds if a zero report is admitted and the number of positive utilities is maximized before their product.",
+    "With one agent the degree is one. For n >= 2 unrestricted zero-product selection admits a degree-zero rule; on raw reports with n >= 3 a degree-zero rule can even be envy-free and Pareto efficient."
+  ],
+  "not_claimed": [
+    "No unique degree for an unspecified zero-product tie policy.",
+    "No connected-pieces constraint, indivisible goods or randomized mechanisms.",
+    "No result on Questions 6.1 or 6.2."
+  ],
+  "lean_files": [
+    "lean/PriceBase.lean",
+    "lean/PriceFloor.lean",
+    "lean/PriceAnchor.lean",
+    "lean/PriceRule.lean",
+    "lean/Probe.lean"
+  ],
+  "formal_scope": "Four finite-market certificates and explicit exposure conditions imply no true-utility improvement at a common completion. KKT characterization, existence and limiting exposure, realization, full example and strategy quantifiers are proved on paper.",
+  "lean": "4.33.1",
+  "probes": 37,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verify_cmd": [
+    "python3 -IB verification/verify.py",
+    "python3 -IB verification/stress.py",
+    "python3 -IB verification/strict_stress.py",
+    "(cd lean && lake exe cache get && ./build.sh)",
+    "sha256sum -c SHA256SUMS"
+  ]
+}

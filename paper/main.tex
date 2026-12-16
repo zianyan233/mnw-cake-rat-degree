@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{16445E}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Yuanhongde Wang},pdftitle={The RAT-degree of maximum Nash welfare cake cutting}]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pay}[2]{#1(#2)}
+\newcommand{\MNW}{\mathrm{MNW}}
+\title{\bfseries\color{ink}The RAT-degree of maximum\\ Nash welfare cake cutting}
+\author{Yuanhongde Wang\\[-2pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{\small Independent preprint \qquad 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cake cutter who knows all but one opponent's report cannot make a
+safe, profitable deviation under maximum Nash welfare. Thus for
+$n\ge2$ the RAT-degree is $n-1$, as conjectured by Hartman,
+Segal-Halevi and Tao. The conclusion holds for every deterministic
+choice of an optimal allocation on the positive-total domain and
+extends to zero reports if one first maximizes the number of positive
+utilities. An unknown agent can report a small perturbation of the
+proposed lie. In the limit, this reveals a two-clone allocation on
+which safety forces the true type and the lie to have identical
+normalized bids. A price comparison then rules out profit against
+every remaining report. We also explain why an unrestricted
+zero-product tie rule would leave the degree undetermined:
+for $n\ge3$ on unnormalized reports, even an envy-free, Pareto
+efficient selection can have degree zero.
+\end{abstract}
+
+\section{The question}
+
+Hartman, Segal-Halevi and Tao~\cite[Open Question 6.3]{HST} ask how
+many other reports a cake cutter needs to know to manipulate the
+maximum Nash welfare rule without risk. A deviation is
+\emph{safe} if it weakly improves the cutter's true utility for
+every completion of the unknown reports; it is \emph{profitable}
+if it strictly improves that utility for at least one such completion.
+Both allocations are compared at the \emph{same} completion.
+The RAT-degree is the smallest number of known opponents permitting
+such a deviation for some agent, true type and fixed known reports;
+it is $n$ if no such deviation exists~\cite[Definitions 3.1--3.4]{HST}.
+
+The cake is $[0,1]$. A report is a nonnegative density constant on
+the open cells of a finite partition. Utility is its integral over
+the allocated piece, which may be a finite union of intervals.
+Reports are complete and simultaneous. The mechanism deterministically
+selects one maximizing allocation. We call a report \emph{active}
+if its total value is positive.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$, maximum Nash welfare cake cutting has RAT-degree
+$n-1$ under each of the following conventions:
+\begin{enumerate}
+\item all reports are active, and one maximizes the product of utilities;
+\item zero reports are admitted, and one first maximizes the number
+of positive utilities and then their product.
+\end{enumerate}
+The statement holds for every deterministic selection among optima.
+It also holds on the domain of strictly positive piecewise constant
+densities. For $n=1$ the degree is $1$.
+\end{theorem}
+
+\paragraph{The zero-product qualification.}
+In the second convention, all active agents can simultaneously
+obtain positive utility by sharing each cell equally. The selected
+set is therefore unique and the objective is just the active
+product. This is how the first two positive-support conventions
+discussed for \emph{indivisible} goods in~\cite[Section 5.4]{HST}
+would specialize to cake. The question at the start of Section 6
+of~\cite{HST} describes the product and its fairness properties but
+does not specify a zero-product tie rule for cake. If the domain
+includes zero reports and \emph{any} maximizer of the bare product
+is allowed, there is no unique answer. For example, use the second
+convention except that whenever agent~1 reports zero, give her the
+whole cake. The bare product is then zero for every allocation.
+For $n\ge2$, reporting zero is safe for agent~1 without information
+and profitable against identical active uniform reports. This
+selector has degree zero and lacks the stated fairness guarantees.
+For a single active cutter every optimum gives her all her value;
+a zero type cannot strictly gain.
+
+In fact, on unnormalized reports for $n\ge3$ even envy-freeness
+and Pareto efficiency together need not remove this ambiguity.
+We give an explicit selector in Section~\ref{sec:zero}.
+
+\paragraph{Approach.}
+A quantitative bound on the incentive ratio in a Fisher market,
+such as those studied in~\cite{CDZZ}, would still allow a uniformly
+profitable deviation. We need a comparison across all possible
+reports of one opponent. We use the competitive-equilibrium
+description of Nash-optimal cake cutting~\cite{SS}, recalling its
+short finite-cell proof for clarity. The central point is to
+recover information about the \emph{true} utilities of bundles
+chosen in response to a lie without controlling any tie-breaking.
+
+\section{The price certificate}\label{sec:prices}
+
+On the common refinement of the agents' density partitions, regard
+each cell $g$ as one unit of supply. Write $v_{ig}$ for its whole-cell
+value, including length, and $x_{ig}$ for a fraction allocated.
+Every feasible matrix can be implemented by cutting each cell into
+intervals, and every allocation induces such a matrix. Write
+$v_i(x_i)=\sum_g v_{ig}x_{ig}$. The polytope is compact and convex.
+At a product maximum all active utilities $u_i$ are positive.
+Their vector is unique by strict concavity of the sum of their
+logarithms.
+
+Define the price of a cell by
+\[
+                p_g=\max_{i\ \mathrm{active}} v_{ig}/u_i.
+\]
+Each cell of positive price clears and every positive purchase
+there is on a \emph{tight} edge: $v_{ig}/u_i=p_g$.
+Indeed, transferring a small amount from a buyer with a smaller
+ratio to one with the largest ratio would strictly increase the
+sum of logarithms to first order. A zero agent cannot get any
+of such a cell. Every active agent therefore spends one:
+$\sum_g p_g x_{ig}=1$. Total prices equal the number of active
+agents. Conversely, suppose nonnegative prices dominate every
+bid $b_i v_{ig}$ for positive multipliers $b_i$, all positive-price
+cells clear, and each active buyer spends one on tight edges.
+Her utility is then $1/b_i$. In any competing allocation the sum
+of ratios of the competing utilities to these utilities is at most
+the total price; the arithmetic--geometric mean inequality proves
+optimality. We use this certificate only in markets with at least
+one active agent.
+
+The active-product outcome is Pareto efficient by strict monotonicity
+of the product on positive utility vectors, as zero types have no
+strict improvement. It is envy-free too: each active buyer's
+normalized value for any other bundle is at most that bundle's
+expenditure, hence at most one. Inactive buyers value everything
+at zero.
+
+For cell sets $D$ write $p(D)=\sum_{g\in D}p_g$.
+A buyer's \emph{purchases} below refer to strictly positive
+expenditures; zero-price receipts never count towards that budget.
+
+\begin{lemma}[Price comparison]\label{lem:rise}
+Compare old and new price certificates $p,q$ with a common
+collection of active buyers whose values do not change. Put
+$H=\{g:q_g>p_g\}$. A common buyer whose multiplier strictly
+increases spent her entire old budget on $H$; no other common
+buyer spends anything on $H$ in the new market.
+\end{lemma}
+\begin{proof}
+Write $v$ for her value vector and $b,b'$ for the multipliers.
+If $b'>b$, on each old purchase $q_g\ge b'v_g>bv_g=p_g$.
+If $b'\le b$, on every new purchase
+$q_g=b'v_g\le bv_g\le p_g$. These inequalities include cells
+which had price zero in one market.
+\end{proof}
+
+\section{What a safe lie forces on two clones}
+
+Fix a focal truth $T$, a lie $F$ and $n-2$ known opponents $K$.
+Any safe and profitable deviation with fewer known agents would
+give one in this setting: fix all but one unknown at a profitable
+completion. An inactive truth cannot gain. If $F$ is inactive,
+it can receive only goods valued by no active opponent. The
+truthful allocation already gives the focal all of these goods
+that she truly values. We henceforth assume $T,F$ active.
+We retain the identities of all known opponents but use $K$
+in price counts only for its active members.
+
+At the \emph{anchor} $(F,F,K)$ let $p$ denote prices, $u$ the
+common utility of the two clones, and $z$ the focal utility at
+$(T,F,K)$. The two clones have equal utilities by symmetry of
+the feasible utility region and uniqueness. Put
+\[
+                    f=F/u,\qquad t=T/z .
+\]
+All price comparisons use these normalized coefficients and
+the known reports normalized by their anchor utilities. Scaling
+changes no optimal face, but may change an actual chosen point;
+we never require the selector to be invariant under scaling.
+
+\begin{lemma}[Exposing the second clone]\label{lem:expose}
+If $F$ is safe, some optimal anchor allocation with clone bundles
+$x,y$ satisfies $T(x)\ge z$, and $y$ maximizes the second clone's
+$T$-value among all anchor optima. Moreover $x$ has no $T$-value
+on cells of price zero.
+\end{lemma}
+\begin{proof}
+Use the common finite mesh of $T,F,K$. Give the unknown opponent
+the report $U_\epsilon=F+\epsilon T$ for $\epsilon>0$. On any
+fixed allocation $B$ in the lie market its active product is
+$P(B)+\epsilon D(B)$, with $P$ the anchor product and $D$
+obtained by replacing just the second clone's utility by its
+$T$-value. If reports are normalized, discard the constant factor
+independent of $B$.
+
+Take a convergent subsequence of actual selected lie allocations
+$B_\epsilon$ as $\epsilon\downarrow0$, aggregated to this mesh.
+Its limit $A$ maximizes $P$ by continuity. For every maximizer
+$C$ of $P$,
+\[
+ \epsilon\bigl(D(B_\epsilon)-D(C)\bigr)
+       \ \ge\ P(C)-P(B_\epsilon)\ \ge\ 0.
+\]
+Consequently $D(A)\ge D(C)$. The other factors of $D$ are
+fixed positive constants on the optimal face, so the second
+clone maximizes its $T$-value. The truthful focal utilities
+against $U_\epsilon$ converge to $z$: every convergent subsequence
+of truthful allocations has an optimum at $(T,F,K)$ as limit,
+and the utility there is unique. Safety thus gives $T(x)\ge z$.
+If $p_g=0$ but $T_g>0$, the unknown opponent is the sole positive
+bidder on $g$ for every $\epsilon>0$, so $x_g=0$.
+\end{proof}
+
+\begin{lemma}[Two protected budgets]\label{lem:two}
+Let $X$ consist of the cells on which $x$ or $y$ spends positively
+in Lemma~\ref{lem:expose}. Then
+\[
+  f_g,t_g\le p_g\quad\text{for all }g,\qquad
+  f_g=t_g=p_g\quad\text{for }g\in X.
+\]
+\end{lemma}
+\begin{proof}
+The claims about $f$ follow from tightness. Let
+$M=\max\{T_g/p_g:p_g x_g>0\}$. Since $x$ spends one and has no
+true value at zero prices, $M\ge T(x)\ge z$. At every purchase
+$h$ of $y$,
+\[
+                       T_h/p_h\ge M.
+\]
+Otherwise exchanging equal small positive expenditures on $h$
+and on a maximizing purchase of $x$ would preserve both $F$
+utilities and increase $T(y)$. In particular, for any purchases
+$g$ of $x$ and $h$ of $y$, we have $t_g p_h\le t_h p_g$.
+
+Let $r$ be prices for $(T,F,K)$. The surviving clone's multiplier
+relative to $f$ is at most one. Indeed, were it larger, both
+old clone budgets would lie in $H=\{g:r_g>p_g\}$. If $j$ of
+the known buyers increased their multipliers, Lemma~\ref{lem:rise}
+would imply $p(H)\ge2+j\ge r(H)$, impossible on this nonempty
+set.
+
+If $M>z$, then $r_g\ge T_g/z>p_g$ on every purchase of $y$.
+The surviving clone cannot spend on $H$ in the new market, so
+$p(H)\ge1+j\ge r(H)$, again impossible. Thus $M=z$, and the
+weighted average $T(x)$ equals its maximum. It follows that
+$t_g=p_g$ on all purchases of $x$, and $t_g\ge p_g$ on all
+purchases of $y$.
+
+On $L=\{g:r_g<p_g\}$ neither clone spent at the anchor, because
+$r\ge t$. The old owners there are known buyers with decreased
+multipliers. Each such buyer spends her full new unit in $L$
+by Lemma~\ref{lem:rise} with prices reversed. Thus
+$p(L)\le r(L)$, so $L$ is empty. Total prices agree, forcing
+$r=p$ everywhere. Now $t\le p$ on all cells, giving equality on
+the purchases of $y$ as well.
+\end{proof}
+
+\section{One arbitrary opponent}
+
+Fix any report $U$ for the last agent. Refine the mesh by its
+breakpoints, dividing each old price in proportion to subcell
+lengths and keeping the old allocation fractions constant across
+each split. This preserves the anchor certificate, including
+Lemma~\ref{lem:two}. It does not ask the mechanism to choose a
+new anchor allocation.
+
+For either $b=f$ or $b=t$, denote by $q_b$ the price vector
+against $(U,K)$ and by $\lambda_b$ the reciprocal of the focal
+utility in units of $b$. Let $a_i$ be the known reports normalized
+as before, with new multipliers $\rho_i$.
+
+\begin{lemma}[Price floor]\label{lem:floor}
+For either type $b$, we have $0<\lambda_b\le1$ and
+$q_b\ge\lambda_b p$ componentwise. At every positive expenditure
+of the new focal buyer, $q_{b,g}=\lambda_b p_g$.
+\end{lemma}
+\begin{proof}
+If $\lambda_b>1$, both anchor clone budgets lie where $q_b>p$
+by Lemma~\ref{lem:two}. As before the old expenditure there is
+at least $2+j$ and the new at most $2+j$, where $j$ known buyers
+increased their multipliers. This is impossible even if $U$ is
+inactive, since $U$ contributes at most one unit.
+
+Set $D=\{g:q_{b,g}<\lambda_b p_g\}$. Here neither old clone
+spent since $q_b\ge\lambda_b b$. Each old owner of a cell in
+$D$ is a known buyer with $\rho_i<\lambda_b$. Every such buyer
+now spends only on $D$, since on her new purchases
+\[
+        q_{b,g}=\rho_i a_{ig}\le\rho_i p_g<\lambda_b p_g .
+\]
+Thus $p(D)\le\#\{i:\rho_i<\lambda_b\}\le q_b(D)$. This contradicts
+the definition of $D$ if nonempty, since $\lambda_b\le1$. On
+positive focal purchases tightness gives the other direction:
+$q_{b,g}=\lambda_b b_g\le\lambda_b p_g$.
+\end{proof}
+
+\begin{proposition}\label{prop:compare}
+Against $(U,K)$ the actual true utility obtained by the lie is at
+most the utility obtained by truth.
+\end{proposition}
+\begin{proof}
+If $\lambda_t>\lambda_f$, every positive purchase of the focal
+buyer at $q_f$ lies in $H=\{g:q_{t,g}>q_{f,g}\}$, because
+\[
+        q_{t,g}\ \ge\ \lambda_t p_g
+                 \ >\ \lambda_f p_g\ =\ q_{f,g}.
+\]
+Here $p_g>0$ by the last equality. In this comparison the common
+buyers are the known active opponents \emph{and} $U$ if active.
+If $j$ common multipliers increase, Lemma~\ref{lem:rise} now
+gives $q_f(H)\ge1+j\ge q_t(H)$, a contradiction. Thus
+$\lambda_t\le\lambda_f$.
+
+For the actual selected lie allocation, let $w$ be the focal
+bundle. The inequalities $t\le p\le q_f/\lambda_f$ hold
+everywhere, including zero-price goods. Hence
+\[
+             T(w)\le \frac{z}{\lambda_f}
+                      \le \frac{z}{\lambda_t}.
+\]
+The last term is precisely her truthful utility by definition.
+No choice of allocation among ties can change this comparison.
+\end{proof}
+
+Since $U$ was arbitrary, a safe lie cannot be profitable when
+even one report is unknown. Notice that the proof is about the
+actual reported optimum, not a favorable reallocation after the
+lie. The price floor applies on the entire mesh.
+
+\section{Full information is sufficient}
+
+Use $n$ cells of equal length. On the first two cells the focal
+true values are $(2,1)$, her lie is $(2,3/4)$, and a rival has
+values $(4,1)$. For $j=3,\ldots,n$ agent $j$ has value one on
+cell $j$. Set every unspecified whole-cell value in all rows to
+$1/100$. The following certificates concern the first two cells;
+each additional cell has price one and goes to its own buyer.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Truth & Lie\\
+\midrule
+Prices & $(4/3,2/3)$ & $(16/11,6/11)$\\
+Focal shares & $(1/4,1)$ & $(5/16,1)$\\
+Rival shares & $(3/4,0)$ & $(11/16,0)$\\
+Reported utilities (focal, rival) & $(3/2,3)$ & $(11/8,11/4)$\\
+True focal utility & $3/2$ & $13/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each budget is one and all columns clear. The focal is tight on
+both main cells; the rival is tight only on the first. Each
+additional buyer has utility one and is tight only on her own
+cell. Indeed, every unspecified bid after division by utility is
+at most $1/100$, strictly below the smallest price $6/11$ for
+every $n$. Since all nonfocal buyers have a unique tight cell,
+their expenditures force exactly the displayed focal shares in
+every optimum. The gain is $1/8$ regardless of ties.
+
+The reports here are strictly positive. Moreover $F+\epsilon T$
+used in the lower bound remains strictly positive if $F,T$ are.
+The witness therefore completes Theorem~\ref{thm:main} on each
+stated domain.
+
+\section{Why the rule at a zero product matters}\label{sec:zero}
+
+Suppose reports are not identified up to a positive scale, as in
+the example of doubling one's density immediately before
+Observation~6.4 of~\cite{HST}. For $n\ge3$ there exists an envy-free,
+Pareto efficient selector of \emph{bare} product maximizers with
+RAT-degree zero. This is a statement about one choice of selector;
+it is not a property of every tie rule.
+
+Start with a scale-invariant active-product selector. For instance,
+normalize each nonzero report by its total, ignore null changes,
+and select the lexicographically least optimal matrix on the common
+mesh, using fixed orders of cells and labels. Cut each cell in
+label order. The successive coordinate minima exist by compactness.
+If every report is zero, use any fixed division.
+
+Override this rule at exactly two profiles, considered up to null
+sets. The first report is constant $c\in\{1,2\}$, the second is
+twice the indicator of the left half, and all others vanish.
+For $c=1$ give the second agent the entire left half.
+For $c=2$ give her just the left quarter. Give the first agent
+the complement, up to endpoints, in both cases. All other agents
+receive empty pieces.
+
+The bare product is always zero at these profiles. Each of the
+two active agents gets at least half her reported total, hence
+neither envies anyone. Pareto efficiency follows since their
+weighted sum of utilities with weights $1/c$ and $1/2$ reaches
+its upper bound of one: the corresponding weighted densities
+are one and the indicator of the left half. The other agents
+cannot improve. All remaining profiles inherit both properties
+from the active-product selector.
+
+Now take the first agent's truth to be constant one and let her
+report constant two. Outside the specified opponent profile
+the same allocation results. At that profile her true utility
+rises from $1/2$ to $3/4$. Thus the deviation is safe and
+profitable without information. This construction does not
+apply when positive scalar multiples are the same report.
+
+\section*{Verification and scope}
+The Lean files prove the finite price comparison and the
+implication from the four market certificates and the exposure
+conditions to no gain, including the two protected budgets,
+the price floor on all cells and the final utility comparison.
+The finite-cell representation, characterization of optima,
+compactness and exchange arguments supplying those conditions,
+and passage to the original mechanism are proved here on paper.
+This is not an end-to-end formalization.
+
+The exact rational checks verify the example allocations and
+prices. A separate two-cell implementation computes the entire
+interval of possible focal payoffs at each tested report,
+including ties. These finite tests do not prove the general
+theorem.
+
+\paragraph{Acknowledgment.}
+AI tools assisted with proof development, writing, formalization
+and internal review. This independent preprint has not undergone
+external peer review.
+
+\begin{thebibliography}{3}
+
+\bibitem{CDZZ}
+N. Chen, X. Deng, H. Zhang, and J. Zhang.
+\href{https://doi.org/10.1007/978-3-642-31585-5_42}{Incentive
+Ratios of Fisher Markets}. In \emph{ICALP 2012, Part II},
+LNCS 7392, pp.~464--475, 2012.
+
+\bibitem{HST}
+E. Hartman, E. Segal-Halevi, and B. Tao.
+\href{https://doi.org/10.1145/3736252.3742658}{It's Not All Black
+and White: Degree of Truthfulness for Risk-Avoiding Agents}.
+In \emph{Proceedings of the 26th ACM Conference on Economics and
+Computation}, pp.~996--1016, 2025. Extended version:
+\href{https://arxiv.org/abs/2502.18805v3}{arXiv:2502.18805v3},
+6 January 2026, Sections 2, 3 and 6.
+
+\bibitem{SS}
+E. Segal-Halevi and B. Sziklai.
+\href{https://doi.org/10.1007/s00199-018-1128-6}{Monotonicity
+and competitive equilibrium in cake-cutting}.
+\emph{Economic Theory} 68, 363--401, 2019.
+\end{thebibliography}
+\end{document}
