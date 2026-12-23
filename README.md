@@ -1,5 +1,7 @@
 # The RAT-degree of maximum Nash welfare cake cutting
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554441.svg)](https://doi.org/10.5281/zenodo.25554441)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent preprint · 16 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Problem source](https://arxiv.org/pdf/2502.18805v3#page=18) · [Scope](TARGET.md) · [Proof audit](REVIEW.md) · [Lean](lean/) · [Exact tests](verification/)
